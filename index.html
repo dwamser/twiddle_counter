@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14171c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Twiddle Counter</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="pool-panel">
+    <div class="pool-head">
+      <h1>Mana-Pool</h1>
+      <span id="pool-total" class="total"></span>
+    </div>
+    <div id="pool" class="pool"></div>
+    <div class="pool-actions">
+      <button type="button" data-action="undo" id="undo-btn">↶ Zurück</button>
+      <button type="button" data-action="clear-pool">Pool leeren</button>
+      <button type="button" data-action="untap-all">Alle enttappen</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="lands"></div>
+    <button type="button" class="add-land" data-action="add-land">+ Land hinzufügen</button>
+    <p class="hint">Tastatur: ← / → wählt eine Farbe, ↑ / ↓ ändert die Menge.</p>
+  </main>
+
+  <dialog id="picker">
+    <div class="picker-body">
+      <h2 id="picker-title"></h2>
+      <div id="picker-fixed" class="picker-fixed"></div>
+      <div id="picker-rows"></div>
+      <div class="dialog-actions">
+        <button type="button" data-pick="cancel">Abbrechen</button>
+        <button type="button" data-pick="ok" id="picker-ok" class="primary">Mana hinzufügen</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
