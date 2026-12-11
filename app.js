@@ -228,7 +228,7 @@ function renderEditor(land) {
         <div class="color-toggles">${colorToggles}</div>
       </div>
       <div>
-        <div class="field-label">Verzauberungen</div>
+        <div class="field-label">Enchantments</div>
         ${rows}
       </div>
       <div class="land-buttons">
