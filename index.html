@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,21 +11,21 @@
 <body>
   <header class="pool-panel">
     <div class="pool-head">
-      <h1>Mana-Pool</h1>
+      <h1>Mana pool</h1>
       <span id="pool-total" class="total"></span>
     </div>
     <div id="pool" class="pool"></div>
     <div class="pool-actions">
-      <button type="button" data-action="undo" id="undo-btn">↶ Zurück</button>
-      <button type="button" data-action="clear-pool">Pool leeren</button>
-      <button type="button" data-action="untap-all">Alle enttappen</button>
+      <button type="button" data-action="undo" id="undo-btn">↶ Undo</button>
+      <button type="button" data-action="clear-pool">Empty pool</button>
+      <button type="button" data-action="untap-all">Untap all</button>
     </div>
   </header>
 
   <main>
     <div id="lands"></div>
-    <button type="button" class="add-land" data-action="add-land">+ Land hinzufügen</button>
-    <p class="hint">Tastatur: ← / → wählt eine Farbe, ↑ / ↓ ändert die Menge.</p>
+    <button type="button" class="add-land" data-action="add-land">+ Add land</button>
+    <p class="hint">Keyboard: ← / → selects a color, ↑ / ↓ changes the amount.</p>
   </main>
 
   <dialog id="picker">
@@ -34,8 +34,8 @@
       <div id="picker-fixed" class="picker-fixed"></div>
       <div id="picker-rows"></div>
       <div class="dialog-actions">
-        <button type="button" data-pick="cancel">Abbrechen</button>
-        <button type="button" data-pick="ok" id="picker-ok" class="primary">Mana hinzufügen</button>
+        <button type="button" data-pick="cancel">Cancel</button>
+        <button type="button" data-pick="ok" id="picker-ok" class="primary">Add mana</button>
       </div>
     </div>
   </dialog>

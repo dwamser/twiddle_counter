@@ -2,14 +2,14 @@
 
 const COLORS = ['W', 'U', 'B', 'R', 'G', 'C'];
 const ANY = ['W', 'U', 'B', 'R', 'G'];
-const COLOR_NAMES = { W: 'Weiß', U: 'Blau', B: 'Schwarz', R: 'Rot', G: 'Grün', C: 'Farblos' };
+const COLOR_NAMES = { W: 'White', U: 'Blue', B: 'Black', R: 'Red', G: 'Green', C: 'Colorless' };
 
 const ENCHANTS = [
-  { key: 'wild', name: 'Wild Growth', desc: '+ G pro Tappen' },
-  { key: 'over', name: 'Overgrowth', desc: '+ GG pro Tappen' },
-  { key: 'utopia', name: 'Utopia Sprawl', desc: '+ 1 Mana der gewählten Farbe' },
-  { key: 'fertile', name: 'Fertile Ground', desc: '+ 1 Mana beliebiger Farbe (Abfrage)' },
-  { key: 'market', name: 'Market Festival', desc: '+ 2 Mana beliebiger Farben (Abfrage)' },
+  { key: 'wild', name: 'Wild Growth', desc: '+ G per tap' },
+  { key: 'over', name: 'Overgrowth', desc: '+ GG per tap' },
+  { key: 'utopia', name: 'Utopia Sprawl', desc: '+ 1 mana of the chosen color' },
+  { key: 'fertile', name: 'Fertile Ground', desc: '+ 1 mana of any color (asked)' },
+  { key: 'market', name: 'Market Festival', desc: '+ 2 mana in any colors (asked)' },
 ];
 
 const STORAGE_KEY = 'twiddle-counter-v1';
@@ -24,7 +24,7 @@ function newId() {
 function newLand(overrides = {}) {
   return {
     id: newId(),
-    name: 'Wald',
+    name: 'Forest',
     colors: ['G'],
     tapped: false,
     open: false,
@@ -107,8 +107,8 @@ function findLand(id) {
 const $ = (sel) => document.querySelector(sel);
 
 function sym(c) {
-  if (c === '?') return '<span class="sym sym-any" title="Beliebige Farbe">?</span>';
-  if (c.length > 1) return `<span class="sym sym-multi" title="Eine dieser Farben">${c.split('').join('/')}</span>`;
+  if (c === '?') return '<span class="sym sym-any" title="Any color">?</span>';
+  if (c.length > 1) return `<span class="sym sym-multi" title="One of these colors">${c.split('').join('/')}</span>`;
   return `<span class="sym sym-${c}" title="${COLOR_NAMES[c]}">${c}</span>`;
 }
 
@@ -133,7 +133,7 @@ function outputSymbols(land) {
 
 function renderPool() {
   const total = COLORS.reduce((n, c) => n + state.pool[c], 0);
-  $('#pool-total').textContent = `${total} Mana`;
+  $('#pool-total').textContent = `${total} mana`;
   $('#pool').innerHTML = COLORS.map((c, i) => {
     const n = state.pool[c];
     return `
@@ -153,7 +153,7 @@ function renderLand(land) {
   const out = outputSymbols(land);
   const outputHtml = out.length
     ? out.map(sym).join('')
-    : '<span class="plus">produziert kein Mana</span>';
+    : '<span class="plus">produces no mana</span>';
 
   const enchantList = [];
   if (land.wild) enchantList.push(`Wild Growth ×${land.wild}`);
@@ -164,21 +164,21 @@ function renderLand(land) {
 
   const id = land.id;
   const tapBtn = land.tapped
-    ? `<button type="button" class="tap-btn untap" data-action="untap" data-id="${id}"><span class="tap-icon">↺</span>Enttappen</button>`
-    : `<button type="button" class="tap-btn" data-action="tap" data-id="${id}" ${out.length ? '' : 'disabled'}><span class="tap-icon">↷</span>Tappen</button>`;
+    ? `<button type="button" class="tap-btn untap" data-action="untap" data-id="${id}"><span class="tap-icon">↺</span>Untap</button>`
+    : `<button type="button" class="tap-btn" data-action="tap" data-id="${id}" ${out.length ? '' : 'disabled'}><span class="tap-icon">↷</span>Tap</button>`;
 
   return `
     <article class="land ${land.tapped ? 'tapped' : ''}">
       <div class="land-top">
         <div class="land-info">
-          <div class="land-name">${escapeHtml(land.name || 'Land')}${land.tapped ? ' <small>(getappt)</small>' : ''}</div>
+          <div class="land-name">${escapeHtml(land.name || 'Land')}${land.tapped ? ' <small>(tapped)</small>' : ''}</div>
           <div class="land-output">${outputHtml}</div>
           ${enchantList.length ? `<div class="land-enchants">${enchantList.join(' · ')}</div>` : ''}
         </div>
         ${tapBtn}
       </div>
       <button type="button" class="edit-toggle" data-action="toggle-edit" data-id="${id}">
-        ${land.open ? '▴ Fertig' : '⚙ Land & Verzauberungen bearbeiten'}
+        ${land.open ? '▴ Done' : '⚙ Edit land & enchantments'}
       </button>
       ${land.open ? renderEditor(land) : ''}
     </article>`;
@@ -193,14 +193,14 @@ function renderEditor(land) {
   const rows = ENCHANTS.map((e) => {
     if (e.key === 'utopia') {
       const chips = land.utopia.map((c, i) => `
-        <button type="button" class="chip" data-action="remove-utopia" data-id="${id}" data-index="${i}" aria-label="Utopia Sprawl (${COLOR_NAMES[c]}) entfernen">${sym(c)} ✕</button>
+        <button type="button" class="chip" data-action="remove-utopia" data-id="${id}" data-index="${i}" aria-label="Remove Utopia Sprawl (${COLOR_NAMES[c]})">${sym(c)} ✕</button>
       `).join('');
       return `
         <div class="ench-row" style="flex-wrap: wrap">
           <div class="ench-name">${e.name}<small>${e.desc}</small></div>
           <div class="stepper">
             <span class="val">${land.utopia.length}</span>
-            <button type="button" data-action="add-utopia" data-id="${id}" aria-label="Utopia Sprawl hinzufügen">+</button>
+            <button type="button" data-action="add-utopia" data-id="${id}" aria-label="Add Utopia Sprawl">+</button>
           </div>
           ${chips ? `<div class="utopia-chips" style="flex-basis: 100%">${chips}</div>` : ''}
         </div>`;
@@ -210,9 +210,9 @@ function renderEditor(land) {
       <div class="ench-row">
         <div class="ench-name">${e.name}<small>${e.desc}</small></div>
         <div class="stepper">
-          <button type="button" data-action="ench-dec" data-id="${id}" data-key="${e.key}" ${n === 0 ? 'disabled' : ''} aria-label="${e.name} entfernen">−</button>
+          <button type="button" data-action="ench-dec" data-id="${id}" data-key="${e.key}" ${n === 0 ? 'disabled' : ''} aria-label="Remove ${e.name}">−</button>
           <span class="val">${n}</span>
-          <button type="button" data-action="ench-inc" data-id="${id}" data-key="${e.key}" aria-label="${e.name} hinzufügen">+</button>
+          <button type="button" data-action="ench-inc" data-id="${id}" data-key="${e.key}" aria-label="Add ${e.name}">+</button>
         </div>
       </div>`;
   }).join('');
@@ -224,7 +224,7 @@ function renderEditor(land) {
         <input type="text" value="${escapeHtml(land.name)}" data-field="name" data-id="${id}" autocomplete="off">
       </div>
       <div>
-        <div class="field-label">Farben, die das Land produziert</div>
+        <div class="field-label">Colors this land produces</div>
         <div class="color-toggles">${colorToggles}</div>
       </div>
       <div>
@@ -232,8 +232,8 @@ function renderEditor(land) {
         ${rows}
       </div>
       <div class="land-buttons">
-        <button type="button" data-action="duplicate" data-id="${id}">Duplizieren</button>
-        <button type="button" class="danger" data-action="delete" data-id="${id}">Löschen</button>
+        <button type="button" data-action="duplicate" data-id="${id}">Duplicate</button>
+        <button type="button" class="danger" data-action="delete" data-id="${id}">Delete</button>
       </div>
     </div>`;
 }
@@ -271,7 +271,7 @@ function openPicker(title, prompts, fixed, onDone) {
 
   $('#picker-title').textContent = title;
   $('#picker-fixed').innerHTML = fixed.length
-    ? `<span>Fix dazu:</span> ${fixed.map(sym).join('')}`
+    ? `<span>Also added:</span> ${fixed.map(sym).join('')}`
     : '';
   renderPicker();
   picker.el.showModal();
@@ -333,7 +333,7 @@ function tapLand(land) {
 
   if (land.colors.length === 1) fixed.push(land.colors[0]);
   else if (land.colors.length > 1) {
-    prompts.push({ label: `${land.name || 'Land'}: welche Farbe?`, options: [...land.colors], memo: `land:${land.id}` });
+    prompts.push({ label: `${land.name || 'Land'}: which color?`, options: [...land.colors], memo: `land:${land.id}` });
   }
   for (let i = 0; i < land.wild; i++) fixed.push('G');
   for (let i = 0; i < land.over; i++) fixed.push('G', 'G');
@@ -343,8 +343,8 @@ function tapLand(land) {
   }
   for (let i = 0; i < land.market; i++) {
     const n = land.market > 1 ? ` #${i + 1}` : '';
-    prompts.push({ label: `Market Festival${n} – 1. Mana`, options: ANY, memo: `market:${i}:a` });
-    prompts.push({ label: `Market Festival${n} – 2. Mana`, options: ANY, memo: `market:${i}:b` });
+    prompts.push({ label: `Market Festival${n} – mana 1`, options: ANY, memo: `market:${i}:a` });
+    prompts.push({ label: `Market Festival${n} – mana 2`, options: ANY, memo: `market:${i}:b` });
   }
 
   const apply = (chosen) => {
@@ -355,7 +355,7 @@ function tapLand(land) {
   };
 
   if (prompts.length === 0) apply([]);
-  else openPicker(`${land.name || 'Land'} tappen`, prompts, fixed, apply);
+  else openPicker(`Tap ${land.name || 'Land'}`, prompts, fixed, apply);
 }
 
 function changeMana(color, delta) {
@@ -407,7 +407,7 @@ document.addEventListener('click', (ev) => {
     case 'ench-dec': if (land && land[key] > 0) { land[key] -= 1; commit(); } break;
     case 'add-utopia':
       if (land) {
-        openPicker('Utopia Sprawl: Farbe wählen', [{ label: 'Beim Ausspielen gewählte Farbe', options: ANY, memo: 'utopia' }], [], ([c]) => {
+        openPicker('Utopia Sprawl: choose a color', [{ label: 'Color chosen as it enters', options: ANY, memo: 'utopia' }], [], ([c]) => {
           land.utopia.push(c);
           commit();
         });
@@ -425,7 +425,7 @@ document.addEventListener('click', (ev) => {
       }
       break;
     case 'delete':
-      if (land && confirm(`„${land.name || 'Land'}“ löschen?`)) {
+      if (land && confirm(`Delete “${land.name || 'Land'}”?`)) {
         state.lands = state.lands.filter((l) => l !== land);
         commit();
       }
