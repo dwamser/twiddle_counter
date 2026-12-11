@@ -11,26 +11,42 @@
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Twiddle">
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
   <header class="pool-panel">
     <div class="pool-head">
-      <h1>Mana pool</h1>
-      <span id="pool-total" class="total"></span>
+      <div class="pool-title">
+        <h1>Mana pool</h1>
+        <span id="pool-total" class="total"></span>
+      </div>
+      <div class="head-buttons">
+        <button type="button" class="icon-btn" data-action="show-history" aria-label="History">🕘</button>
+        <button type="button" class="icon-btn" data-action="open-settings" aria-label="Settings">⚙</button>
+      </div>
     </div>
     <div id="pool" class="pool"></div>
     <div class="pool-actions">
       <button type="button" data-action="undo" id="undo-btn">↶ Undo</button>
       <button type="button" data-action="clear-pool">Empty pool</button>
       <button type="button" data-action="untap-all">Untap all</button>
+      <button type="button" data-action="new-turn">New turn</button>
     </div>
   </header>
 
   <main>
     <div id="lands"></div>
     <button type="button" class="add-land" data-action="add-land">+ Add land</button>
-    <p class="hint">Keyboard: ← / → selects a color, ↑ / ↓ changes the amount.</p>
+
+    <section id="history" class="history">
+      <div class="history-head">
+        <h2>History</h2>
+        <button type="button" class="small-btn" data-action="clear-log">Clear</button>
+      </div>
+      <ol id="log" class="log"></ol>
+    </section>
+
+    <p class="hint">Keyboard: ← / → selects a counter, ↑ / ↓ changes it.</p>
   </main>
 
   <dialog id="picker">
@@ -45,7 +61,29 @@
     </div>
   </dialog>
 
-  <script src="app.js?v=5"></script>
+  <dialog id="settings">
+    <div class="picker-body">
+      <h2>Settings</h2>
+      <div class="setting">
+        <div class="field-label">Colors shown</div>
+        <div id="settings-colors" class="color-toggles"></div>
+        <p class="setting-note">Hidden colors are left out of the pool and the color choices. A hidden color still appears while it has mana in the pool.</p>
+      </div>
+      <label class="setting check">
+        <input type="checkbox" id="setting-storm">
+        <span>Storm count<small>Adds a ⚡ counter to the pool. It is not counted as mana and resets on “New turn”.</small></span>
+      </label>
+      <label class="setting check">
+        <input type="checkbox" id="setting-confirm">
+        <span>Confirm before emptying the pool</span>
+      </label>
+      <div class="dialog-actions single">
+        <button type="button" class="primary" data-action="close-settings">Done</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js?v=6"></script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));

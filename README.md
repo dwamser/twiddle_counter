@@ -15,7 +15,12 @@ A small, mobile-first web app for tracking mana from enchanted lands when playin
 - **Tap** puts the mana into the pool automatically; open color choices are shown in a dialog,
   with your previous choice preselected.
 - Adjust the mana pool by hand with ▲/▼, or with the keyboard: ←/→ selects a color, ↑/↓ changes the amount.
-- Untap lands one at a time or all at once, empty the pool, and undo.
+- Untap lands one at a time or all at once, empty the pool (with confirmation), and undo.
+- **New turn** untaps everything, empties the pool and resets the storm count.
+- **History** log for competitive REL: every tap (with the mana it made), untap, manual change,
+  emptied pool and undo, with a timestamp and the pool after each step, grouped by turn.
+- **Settings** (⚙): hide colors you don't play, turn on a storm counter, and switch the
+  empty-pool confirmation on or off.
 - Everything is saved in the browser (localStorage).
 - Installable as an app (PWA) and works offline.
 
