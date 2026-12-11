@@ -1,25 +1,25 @@
 # Twiddle Counter
 
-Kleine, mobile-first Web-App, um Mana-Rampen mit verzauberten Ländern in Paper-Magic (Pauper) mitzuzählen.
+A small, mobile-first web app for tracking mana from enchanted lands when playing Magic (Pauper) in paper.
 
-## Funktionen
+## Features
 
-- Beliebig viele Länder anlegen, je mit Name und den Farben, die das Land produziert
-  (mehrere Farben → beim Tappen wird gefragt).
-- Verzauberungen pro Land:
-  - **Wild Growth**: +G
-  - **Overgrowth**: +GG
-  - **Utopia Sprawl**: Farbe wird beim Hinzufügen gewählt, +1 dieser Farbe
-  - **Fertile Ground**: +1 beliebige Farbe, bei jedem Tappen abgefragt
-  - **Market Festival**: +2 beliebige Farben, bei jedem Tappen abgefragt
-- „Tappen“ legt das Mana automatisch in den Pool; offene Farbwahlen kommen in einem Dialog,
-  die letzte Wahl ist vorausgewählt.
-- Mana-Pool manuell mit ▲/▼ anpassen, oder mit der Tastatur: ←/→ Farbe wählen, ↑/↓ Menge ändern.
-- Einzeln oder alle enttappen, Pool leeren, Rückgängig.
-- Alles wird im Browser gespeichert (localStorage).
+- Add any number of lands, each with a name and the colors it can produce
+  (if a land produces more than one color, you're asked which one when you tap it).
+- Enchantments per land:
+  - **Wild Growth**: adds G
+  - **Overgrowth**: adds GG
+  - **Utopia Sprawl**: choose a color when you add it; adds one mana of that color
+  - **Fertile Ground**: adds one mana of any color, asked on every tap
+  - **Market Festival**: adds two mana in any combination of colors, asked on every tap
+- **Tap** puts the mana into the pool automatically; open color choices are shown in a dialog,
+  with your previous choice preselected.
+- Adjust the mana pool by hand with ▲/▼, or with the keyboard: ←/→ selects a color, ↑/↓ changes the amount.
+- Untap lands one at a time or all at once, empty the pool, and undo.
+- Everything is saved in the browser (localStorage).
 
-## Starten
+## Running it
 
-Keine Abhängigkeiten, kein Build: `index.html` im Browser öffnen.
+No dependencies, no build step: open `index.html` in a browser.
 
-Online stellen über GitHub Pages: *Settings → Pages → Deploy from a branch → `main` / root*.
+To put it online with GitHub Pages: *Settings → Pages → Deploy from a branch → `main` / root*.
