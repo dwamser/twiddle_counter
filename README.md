@@ -17,9 +17,26 @@ A small, mobile-first web app for tracking mana from enchanted lands when playin
 - Adjust the mana pool by hand with ▲/▼, or with the keyboard: ←/→ selects a color, ↑/↓ changes the amount.
 - Untap lands one at a time or all at once, empty the pool, and undo.
 - Everything is saved in the browser (localStorage).
+- Installable as an app (PWA) and works offline.
 
 ## Running it
 
 No dependencies, no build step: open `index.html` in a browser.
 
 To put it online with GitHub Pages: *Settings → Pages → Deploy from a branch → `main` / root*.
+
+## Installing on your phone
+
+Open the GitHub Pages URL, then:
+
+- **Android (Chrome):** menu ⋮ → *Install app* (or *Add to Home screen*).
+- **iPhone (Safari):** share button → *Add to Home Screen*.
+
+It then starts full-screen from its own icon and works without a connection.
+Updates are picked up automatically the next time you open it while online.
+
+## Releasing changes
+
+When you change `app.js` or `style.css`, bump the version in three places so phones
+fetch the new files: the `?v=` numbers in `index.html`, and `VERSION` plus the
+`?v=` numbers in `sw.js`.
